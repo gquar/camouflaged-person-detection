@@ -64,6 +64,10 @@ GrabCut initializes foreground and background from the supplied box, then altern
 
 We scored masks at the original resolution. Mask IoU is the intersection of predicted and traced foreground pixels divided by their union. We selected the highest-scoring tested preprocessing and pose variants separately for each photo.
 
+![Mask overlays for Photos 8 and 24 comparing the manual trace, pose transfer, Photoshop with a box prompt, and unprompted Photoshop followed by clipping. Teal shows overlap, gold shows missed foreground, and purple shows extra foreground.](docs/mask-overlap-comparison.png)
+
+Pose transfer recovers Photo 8’s upright outline at 0.930 IoU. On Photo 24 it misses the raised arms, while unprompted Photoshop followed by clipping reaches 0.983 IoU.
+
 ![Per-photo mask IoU for raw GrabCut, the best preprocessing, and the selected pose transfer on Photos 7, 8, 17, and 24.](docs/segmentation-results.png)
 
 | Photo | Raw GrabCut | Best preprocessing | Selected pose transfer | Photoshop prompted | Photoshop unprompted, clipped |
